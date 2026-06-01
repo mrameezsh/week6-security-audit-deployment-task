@@ -1,0 +1,41 @@
+{
+  "info": {
+    "name": "Week 6 Security API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/health"
+      }
+    },
+    {
+      "name": "Security Status with API Key",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "test-api-key-123"
+          }
+        ],
+        "url": "http://localhost:5000/api/security-status"
+      }
+    },
+    {
+      "name": "OWASP Top 10 with API Key",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "test-api-key-123"
+          }
+        ],
+        "url": "http://localhost:5000/api/owasp-top-10"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+services:
+  week6-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: week6-secure-api:latest
+    container_name: week6-secure-api
+    env_file:
+      - ./backend/.env
+    ports:
+      - "5000:5000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/logs
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

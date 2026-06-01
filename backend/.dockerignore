@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+coverage
+security-reports
+evidence-screenshots
+README.md
+RUN_COMMANDS.md
